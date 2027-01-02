@@ -518,6 +518,23 @@ footer { text-align: center; color: var(--soluk); font-size: 12px; line-height: 
   .buyuk-btn { padding: 10px 12px; font-size: 15px; }
   .ust-dugmeler .tema-btn { grid-column: 1 / -1; justify-self: end; order: -1; }
 }
+/* ---- telefonda yatay kayma (iOS Safari) ---- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
+body { overflow-x: clip; }  /* hidden olursa yapışkan panel bozulur */
+.k-izgara { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.k-bas > *, .k-satir > * { min-width: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 1199px) {
+  /* kapalı liste ekranın sağında beklemesin: iOS sayfayı oraya kaydırabiliyor */
+  .cekmece { display: none; width: min(440px, 100%); transform: none; transition: none; }
+  .cekmece.acik { display: flex; animation: cekmece-gel .2s ease; }
+  /* iOS 16px'ten küçük yazılı alana dokununca sayfayı büyütüyor ve sayfa sağa sola oynuyor */
+  .arama input, .secim { font-size: 16px; }
+}
+@keyframes cekmece-gel { from { opacity: 0; } }
+@media (max-width: 760px) {
+  .en-urun .fiyat { white-space: normal; }
+  .kaydirici input { flex: 1 1 60px; width: 60px; min-width: 0; }
+}
 </style>
 </head>
 <body>
